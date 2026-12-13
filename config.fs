@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
-# Vendor AIDs, taken verbatim from stock /vendor/etc/group (A171VCH.41-15).
+# Vendor AIDs, taken verbatim from stock /vendor/etc/group (A171SVCH.41-15-2; unchanged from A171VCH.41-15).
 
 [AID_VENDOR_BRIDGE_RW]
 value: 5001

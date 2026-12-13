@@ -27,7 +27,7 @@ PRODUCT_GMS_CLIENTID_BASE := android-motorola
 # Stock identity: keeps Google Play device certification and the Motorola product name
 # used by vendor hardware identity and attestation.
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildDesc="scout_g_sys-user 17 A171VCH.41-15 ef707c-3e9297 release-keys" \
-    BuildFingerprint=motorola/scout_g_sys/scout:17/A171VCH.41-15/ef707c-3e9297:user/release-keys \
+    BuildDesc="scout_g_sys-user 17 A171SVCH.41-15-2 59c3a-7c6857 release-keys" \
+    BuildFingerprint=motorola/scout_g_sys/scout:17/A171SVCH.41-15-2/59c3a-7c6857:user/release-keys \
     DeviceName=scout \
     DeviceProduct=scout_g_sys

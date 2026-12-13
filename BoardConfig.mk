@@ -18,7 +18,7 @@ TARGET_BOOTLOADER_BOARD_NAME := scout
 TARGET_NO_BOOTLOADER := true
 TARGET_BOARD_PLATFORM := mt6878
 
-# Kernel (GKI 6.1, prebuilt from stock A171VCH.41-15 boot.img)
+# Kernel (GKI 6.1; boot payload is identical in XT2503-1 A171SVCH.41-15-2 and XT2503-2 A171VCH.41-15)
 # Load addresses taken from stock vendor_boot.img (base + offset):
 #   kernel 0x40000000, ramdisk 0x66f00000, tags/dtb 0x47c80000
 BOARD_BOOT_HEADER_VERSION := 4
@@ -156,8 +156,8 @@ BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 # Stock vbmeta chains vbmeta_system at rollback index location 2
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 2
 
-# Security patch level (stock A171VCH.41-15 vendor/boot)
-VENDOR_SECURITY_PATCH := 2026-10-01
+# Security patch level (stock XT2503-1 A171SVCH.41-15-2 vendor/boot)
+VENDOR_SECURITY_PATCH := 2026-11-01
 BOOT_SECURITY_PATCH := $(VENDOR_SECURITY_PATCH)
 
 # Treble / Board API Level (stock vendor is Android 14, ro.board.api_level=34)

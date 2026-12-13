@@ -1,10 +1,11 @@
 # Device tree for Motorola Edge 60 Fusion (`scout`)
 
-LineageOS 24.0 device tree for the Motorola Edge 60 Fusion (MediaTek Dimensity 7400, `mt6878`).
+LineageOS 24.0 device tree targeted here at the Latin American XT2503-1 (MediaTek Dimensity 7300,
+board `mt6878`). Other regional models share the board name but still need their own validation.
 It is modelled on the official LineageOS Motorola MediaTek trees (`lyriq`): prebuilt stock GKI
 kernel, stock vendor blobs, and HALs built from `hardware/mediatek` / `hardware/motorola`.
 
-## Device facts (from stock A171VCH.41-15, `XT2503-2`, RETIN)
+## Device facts (from stock A171SVCH.41-15-2, `XT2503-1`, DN)
 
 | | |
 |---|---|
@@ -21,8 +22,8 @@ kernel, stock vendor blobs, and HALs built from `hardware/mediatek` / `hardware/
 | Path | What |
 |---|---|
 | `BoardConfig.mk`, `device.mk`, `lineage_scout.mk` | Board and product configuration |
-| `proprietary-files.txt` | 2998 stock blobs (generated, see below) |
-| `proprietary-firmware.txt` | 18 A/B firmware images, SHA-1 pinned to A171VCH.41-15 |
+| `proprietary-files.txt` | 3018 stock blob paths (generated, see below) |
+| `proprietary-firmware.txt` | 18 A/B firmware images, SHA-1 pinned to A171SVCH.41-15-2 |
 | `extract-files.py`, `setup-makefiles.py` | lineage-24.0 extract-utils scripts + blob fixups |
 | `init/` | Vendor init scripts, `ueventd`, `fstab.mt6878`, recovery rc (from stock, as source) |
 | `sku/` | ODM VINTF manifests and permissions per SKU |
@@ -33,11 +34,11 @@ kernel, stock vendor blobs, and HALs built from `hardware/mediatek` / `hardware/
 
 ## Getting the prebuilts and blobs
 
-Both come from the stock fastboot package (`XT2503-2_SCOUT_RETIN_17_A171VCH.41-15_..._CFC.xml.zip`).
+Use the exact XT2503-1 factory package (`SCOUT_G_SYS_A171SVCH.41_15_2_subsidy_DEFAULT_regulatory_DEFAULT_cid50_CFC.xml`). Its kernel and five DTBO overlays match the XT2503-2 package, but six loaded kernel modules differ, so refresh the module and vendor blob prebuilts from this package before building.
 
 ```bash
 # Kernel, DTB, DTBO, modules, dlkm images -> prebuilts/
-tools/extract_stock_prebuilts.sh <stock.zip> device/motorola/scout
+tools/extract_stock_prebuilts.sh <stock-package> device/motorola/scout
 
 # Blobs -> vendor/motorola/scout (point at a dump dir with vendor/ system/ system_ext/ + *.img)
 cd device/motorola/scout && ./extract-files.py <dump-dir>
@@ -57,8 +58,8 @@ cd device/motorola/scout && ./extract-files.py <dump-dir>
 - platform `mt6878/` libraries carry `SYMLINK=` entries, flags and renames follow `lyriq` where paths match.
 
 Every blob's ELF `NEEDED` list is resolved against the blob set, LLNDK, VNDK v34 and AOSP; the run report
-is kept next to the dump (`blob_report.txt`). The list parses cleanly with extract-utils and a full
-`extract-files.py` run against the stock dump succeeds (all firmware pins match, all fixups apply).
+is kept next to the dump (`blob_report.txt`). All 3,018 listed paths and fixup inputs were checked against
+the XT2503-1 factory package. A full extract-utils run and build against that package remain pending.
 
 **Licensing note:** `vendor/app/mcRegistry/03020000000000000000000000000000.tabin` (fingerprint trustlet)
 is built with the Megvii fingerprint SDK. It is required for the sensor; do not publish the extracted

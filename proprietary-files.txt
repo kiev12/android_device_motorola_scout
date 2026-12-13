@@ -1,6 +1,6 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from motorola edge 60 fusion (scout_g_sys-user 17 A171VCH.41-15 ef707c-3e9297 release-keys).
-## variant: RETAIL (RETIN, cid50)
+## are from motorola edge 60 fusion XT2503-1 (scout_g_sys-user 17 A171SVCH.41-15-2 59c3a-7c6857 release-keys).
+## variant: DN, cid50
 ## Generated from the stock vendor/system_ext dump; see blob_report.txt for exclusions.
 
 # AAL
