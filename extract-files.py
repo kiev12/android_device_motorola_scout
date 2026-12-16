@@ -49,7 +49,14 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/bin/init.oem.fingerprint2.sh': blob_fixup()
         .patch_file('patches/fingerprint-persist-read-only.patch'),
     'vendor/etc/audio_effects.xml': blob_fixup()
-        .patch_file('patches/dolby-headtracking/audio_effects.xml.patch'),
+        .regex_replace(
+            r'<!--DOLBY SPATIALIZER-->\r?\n        <library name="spatializer" path="libswspatializer\.so"/>',
+            '<!-- Scout binaural spatializer -->\n        <library name="spatializer" path="libscoutspatializer.so"/>',
+        )
+        .regex_replace(
+            r'<!--DOLBY SPATIALIZER-->\r?\n        <effect name="spatializer" library="spatializer" uuid="ccd4cf09-a79d-46c2-9aae-06a1698d6c8f"/>',
+            '<!-- Scout binaural spatializer -->\n        <effect name="spatializer" library="spatializer" uuid="e5c292d6-55c6-4538-9575-f6854fc5eac9"/>',
+        ),
     'vendor/etc/bluetooth_audio_policy_configuration.xml': blob_fixup()
         .patch_file('patches/dolby-headtracking/bluetooth_audio_policy_configuration.xml.patch'),
     'vendor/etc/bluetooth_offload_audio_policy_configuration.xml': blob_fixup()

@@ -3,7 +3,7 @@
 @@ -123,12 +123,6 @@
      return 255
  }
-
+ 
 -# set last fingerprint sensor
 -fps_vendor=$(cat $persist_fps_id)
 -if [ -n "$fps_vendor" ] && [ "$fps_vendor" != $FPS_STATUS_NONE ]; then
@@ -14,14 +14,14 @@
  fps_vendor2=$(cat $persist_fps_id2)
  if [ -z $fps_vendor2 ]; then
 @@ -170,11 +164,9 @@
-
+ 
      start_hal_service $temp_vendor_index
      if [ $? != 255 ]; then
 -        echo ${vendor_list[$temp_vendor_index]} > $persist_fps_id
          return 0
      fi
  done
-
+ 
  log "error, no fingerprint sensor found"
  setprop $prop_persist_fps $FPS_VENDOR_NONE
 -echo $FPS_VENDOR_NONE > $persist_fps_id
